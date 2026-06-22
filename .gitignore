@@ -1,0 +1,26 @@
+# ── 绝不提交:真实密钥与运行时状态 ─────────────────────────
+# 真实配置(含飞书 appSecret 等),只提交 *.example.json
+config/config.json
+**/config.json
+
+# STT 真实密钥(只提交 .example)
+**/stt.conf
+!**/stt.conf.example
+
+# 运行时身份 / 凭据 / 锁 / pid / 会话状态(每台机器自动生成,且含 Bearer token)
+*.identity.json
+*-mcp.json
+*.pid
+*.lock
+device-id
+surface-*.json
+desktop-session.json
+*.bak-*
+
+# 日志与缓存
+logs/
+*.log
+
+# 不打包上游二进制(见 README:请从上游自行获取/编译)
+bin/
+codex-remote

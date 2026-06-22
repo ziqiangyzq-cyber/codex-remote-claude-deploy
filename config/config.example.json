@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "relay": {
+    "serverURL": "ws://127.0.0.1:9600/ws/agent",
+    "listenHost": "127.0.0.1",
+    "listenPort": 9600
+  },
+  "admin": {
+    "listenHost": "127.0.0.1",
+    "listenPort": 9601,
+    "autoOpenBrowser": false,
+    "onboarding": {
+      "verifiedAt": "2026-06-17T08:02:27Z"
+    }
+  },
+  "tool": {
+    "listenHost": "127.0.0.1",
+    "listenPort": 9602
+  },
+  "externalAccess": {
+    "listenHost": "127.0.0.1",
+    "listenPort": 9612,
+    "defaultLinkTTLSeconds": 600,
+    "defaultSessionTTLSeconds": 1800,
+    "provider": {
+      "kind": "trycloudflare",
+      "lazyStart": true,
+      "tryCloudflare": {
+        "launchTimeoutSeconds": 60
+      }
+    }
+  },
+  "wrapper": {
+    "codexRealBinary": "codex",
+    "nameMode": "workspace_basename",
+    "integrationMode": "none"
+  },
+  "codex": {},
+  "claude": {},
+  "feishu": {
+    "apps": [
+      {
+        "id": "<FEISHU_APP_NAME_ID>",
+        "name": "Cloud-Claude",
+        "appId": "<YOUR_FEISHU_APP_ID>",
+        "appSecret": "<YOUR_FEISHU_APP_SECRET>",
+        "enabled": true
+      }
+    ]
+  },
+  "debug": {
+    "pprof": {
+      "listenHost": "127.0.0.1",
+      "listenPort": 17601
+    }
+  },
+  "storage": {
+    "previewRootFolderName": "Claude Remote Previews"
+  }
+}

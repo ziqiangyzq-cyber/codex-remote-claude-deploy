@@ -1,0 +1,34 @@
+# 把它放到 ~/.config/systemd/user/codex-remote-claude.service
+# 然后:  systemctl --user daemon-reload && systemctl --user enable --now codex-remote-claude
+# 把所有 /home/admin 改成你自己的 $HOME。
+#
+# 核心思路:用 XDG_*_HOME 三件套把这个实例的配置/数据/状态目录整体重定向到
+#   ~/.config|.local/share|.local/state 下的 *-claude 变体,从而与默认的 codex-remote
+#   实例完全隔离,实现「同一个二进制、Codex 与 Claude 两个互不干扰的常驻实例」。
+
+[Unit]
+Description=codex-remote Cloud-Claude isolated relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/admin
+ExecStart=/home/admin/.local/share/codex-remote-claude/bin/codex-remote daemon
+Environment=HOME=/home/admin
+Environment=PATH=/home/admin/.local/bin:/home/admin/bin:/home/admin/.local/share/codex-remote-claude/bin:/usr/local/bin:/usr/bin:/bin
+# ↓ 隔离的关键:三个 XDG 目录都指向 *-claude 变体
+Environment=XDG_CONFIG_HOME=/home/admin/.config/codex-remote-claude
+Environment=XDG_DATA_HOME=/home/admin/.local/share/codex-remote-claude
+Environment=XDG_STATE_HOME=/home/admin/.local/state/codex-remote-claude
+Environment=CODEX_REMOTE_CONFIG=/home/admin/.config/codex-remote-claude/codex-remote/config.json
+Environment=CODEX_REMOTE_HEADLESS_MIN_IDLE=0
+# ↓ 让这个实例默认走 Claude 后端(默认实例则不设,跑 Codex)
+Environment=CODEX_REMOTE_DEFAULT_SURFACE_BACKEND=claude
+Restart=on-failure
+RestartSec=2s
+StandardOutput=append:/home/admin/.local/share/codex-remote-claude/codex-remote/logs/codex-remote-relayd.log
+StandardError=append:/home/admin/.local/share/codex-remote-claude/codex-remote/logs/codex-remote-relayd.log
+
+[Install]
+WantedBy=default.target

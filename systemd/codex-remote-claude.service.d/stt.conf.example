@@ -1,0 +1,11 @@
+# 语音转写(STT)drop-in 示例。
+# 复制为同目录下的  stt.conf  并填入真实值,然后:
+#   systemctl --user daemon-reload && systemctl --user restart codex-remote-claude
+# 注意:重启会断开当前正在进行的会话。
+#
+# 作用:在飞书里发语音消息时,relay 调用一个 OpenAI 兼容的转写接口把语音转成文字。
+# 任意 OpenAI 兼容 /audio/transcriptions 端点都可以(官方、自建 whisper 等)。
+
+[Service]
+Environment=STT_OPENAI_BASE_URL=<YOUR_STT_OPENAI_COMPATIBLE_BASE_URL>
+Environment=STT_OPENAI_API_KEY=<YOUR_STT_API_KEY>
